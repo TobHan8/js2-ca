@@ -1,0 +1,35 @@
+@use "variables" as *;
+
+h1 {
+    color: $primary;
+}
+
+.index-post-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.index-post-body {
+    font-size: clamp(0.75rem, 1.5vw, 1.2rem);
+}
+
+.index-created {
+    font-size: clamp(0.75rem, 1.5vw, 1.2rem);
+}
+
+@media (max-width: 540px) {
+    .index-created {
+        display: none;
+    }
+}
+
+.register-form label,
+.login-form label {
+    color: $primary;
+    font-size: clamp(14px, 2.5vw, 18px);
+    margin-bottom: -15px;
+}
+
+.reg-log-link {
+    font-size: $link-text-small;
+    margin: 20px;
+}

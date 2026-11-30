@@ -1,0 +1,22 @@
+// This is not a normal variables file that interacts with CSS on root level, this is a SASS variables file
+// The purpose of this file is to pass values to styles.scss by @use as, with and *. These values can be used to override Bootstrap variables.
+// Variables written in _variables.scss can be named anything, as they are only passed as values for predefined Bootstrap variables in styles.scss.
+
+/* --- MAIN COLORS --- */
+$primary: #2E7AFF;
+$secondary: #98B9E5;
+$white: #FFFFFF;
+$red: #FF0000;
+
+/* --- FONT STACK --- */
+$font-family-base: 'Huninn', sans-serif;
+
+/* --- ELEMENT SPECIFIC --- */
+$body-bg: $secondary;
+$link-decoration: none;
+$input-bg: $white;
+$container-max-widths: (sm: 540px, md: 720px, lg: 800px, xl: 800px, xxl: 800px);
+$input-font-size-lg: clamp(15px, 2.5vw, 18px);
+$link-text-small: clamp(14px, 2.5vw, 17px);
+
+

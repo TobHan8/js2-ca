@@ -1,108 +1,67 @@
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-    background-color: var(--color-secondary);
-}
+@use "variables" as *;
 
 header {
-    z-index: 10;
-    display: flex;
-    position: sticky;
-    top: 0;
-    width: 100%;
     height: 100px;
 }
-
-main {
-    flex: 1;
-    position: relative;
-    z-index: 2;
-    margin: auto;
-    min-height: 100vh;
-}
-
 footer {
-
+    height: 60px;
 }
 
-.title-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
+@media (max-width: 768px) {
+    header {
+        height: 60px;
+    }
+    footer {
+        height: 40px;
+    }
 }
 
 /* --- INDEX PAGE --- */
-.index-container {
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 800px;
-    gap: 40px;
-}
-
-.create-post-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    width: 800px;
-    margin-top: 20px;
-    margin-bottom: 40px;
-}
-
 .create-post-title {
-    align-self: flex-start;
-    width: 300px;
-    padding: 15px;
-    font-size: 20px;
+    max-width: 300px;
     border-radius: 15px;
-    border-color: var(--color-primary);
 }
 
 .post-input {
-    width: 800px;
     height: 160px;
     resize: none;
-    font-size: 20px;
-    padding: 20px;
     border-radius: 25px;
-    border-color: var(--color-primary);
 }
 
 .search-container {
     display: flex;
     justify-content: center;
+
 }
 
 .search-bar {
     font-size: 15px;
     padding: 10px;
     border-radius: 10px;
-    border-color: var(--color-primary);
+    border-color: $primary;
     margin: 20px;
 }
 
 .no-search {
     font-weight: bold;
-    color: var(--color-primary);
+    color: $primary;
     align-self: center;
 }
 
 .index-post-container {
     position: relative;
-    border: solid 2px var(--color-primary);
-    width: 800px;
+    border: solid 2px $primary;
+    max-width: 800px;
     padding: 20px;
     border-radius: 25px;
-    background-color: var(--color-white);
+    background-color: $white;
+    transition: 0.3s ease;
 }
 
 @media(hover: hover) {
     .index-post-container:hover {
-        background-color: var(--color-primary);
+        background-color: $primary;
+        color: $white;
     }
 }
 
@@ -114,82 +73,31 @@ footer {
 
 .load-btn-container {
     display: flex;
-    width: 800px;
+    max-width: 800px;
 
     justify-content: center;
 }
 
 /* --- REGISTER & LOGIN PAGE --- */
-.register-container,
-.login-container {
-    width: 400px;
-    margin: 60px;
-    align-items: center;
-}
-
-.register-form,
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.register-form label,
-.login-form label {
-    color: var(--color-primary);
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: -15px;
-}
-
-.register-form input,
-.login-form input {
-    font-size: 15px;
-    padding: 10px;
-    border-radius: 10px;
-    border-color: var(--color-primary);
-}
-
-.register-link,
-.login-link {
-    display: flex;
-    justify-content: center;
-    margin: 20px;
-}
-
-.register-link span,
-.login-link span {
-    color: var(--color-primary);
+.reg-log-container {
+    max-width: 400px;
+    
 }
 
 /* --- SINGLE POST PAGE --- */
-.single-post-title-container {
-    display: flex;
-    margin-top: 40px;
-    padding-left: 20px;;
-}
-
 .single-post-container {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    width: 800px;
     min-height: 300px;
-    background-color: var(--color-white);
-    border: var(--color-primary);
+    border: 2px solid $primary;
     border-radius: 25px;
-    padding: 20px;
-    margin-top: 20px;
+    gap: 20px;
 }
 
 .single-post-author-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: absolute;
-    top: 20px;
-    right: 20px;
     gap: 20px;
+    min-width: 150px;
 }
 
 .single-post-avatar-container {
@@ -199,6 +107,16 @@ footer {
     height: 100px;
     width: 100px;
     transition: 0.3s ease;
+}
+
+@media(max-width: 768px) {
+    .single-post-avatar-container {
+        height: 75px;
+        width: 75px;
+    }
+    .single-post-author-container span {
+        font-size: 15px;
+    }
 }
 
 .single-post-avatar-container img {
@@ -223,35 +141,27 @@ footer {
 }
 
 .edit-single-post-body {
-    display: flex;
-    align-self: flex-start;
     resize: none;
-    width: 550px;
     height: 300px;
 }
 
 .comments-container {
-    display: flex;
-    flex-direction: column;
-    width: 800px;
-    border: var(--color-primary);
+    max-width: 800px;
     border-radius: 25px;
     gap: 40px;
 
 }
 
 .comment-container {
-    background-color: var(--color-white);
-    border: solid var(--color-primary);
-    width: 800px;
+    border: solid $primary;
+    max-width: 800px;
     border-radius: 25px;
     padding: 20px;
 }
 
 .no-comments {
-    color: var(--color-primary);
-    font-weight: bold;
-    text-align: center;
+    color: $primary;
+    max-width: 800px;
 }
 
 .single-post-btns-container {
@@ -262,15 +172,20 @@ footer {
     gap: 10px;
 }
 
+@media (max-width: 768px) {
+    .single-post-btns-container {
+        position: unset;
+        bottom: unset;
+        right: unset;
+    }
+}
+
 /* --- PROFILE PAGE --- */
 .profile-container {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    width: 800px;
+    max-width: 800px;
     min-height: 300px;
-    background-color: var(--color-white);
-    border: var(--color-primary);
+    background-color: $white;
+    border: 2px solid $primary;
     border-radius: 25px;
     padding: 20px;
     margin-top: 20px;
@@ -279,8 +194,7 @@ footer {
 
 .profile-banner-container {
     position: relative;
-    display: flex;
-    width: 760px;
+    max-width: 760px;
     overflow: hidden;
     border-radius: 25px;
     height: 200px;
@@ -302,7 +216,16 @@ footer {
     border-radius: 25px;
     height: 125px;
     width: 125px;
-    border: solid 4px var(--color-white);
+    border: solid 4px $white;
+}
+
+@media (max-width: 768px ) {
+    .profile-avatar-container {
+        top: unset;
+        bottom: 20px;
+        height: 100px;
+        width: 100px;
+    }
 }
 
 .profile-avatar-container img {
@@ -317,18 +240,42 @@ footer {
     position: absolute;
     left: 180px;
     top: 77px;
-    background-color: var(--color-primary);
+    background-color: $primary;
     padding: 10px;
     border-radius: 25px;
-    border: solid 4px var(--color-white);
+    border: solid 4px $white;
 
 }
 
 .profile-title-container h1 {
     font-size: 35px;
-    color: var(--color-white);
+    color: $white;
     font-weight: bold;
     margin: 0;
+}
+
+@media (max-width: 768px ) {
+    .profile-title-container {
+        top: unset;
+        bottom: 20px;
+        left: 140px;
+    }
+    .profile-title-container h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 500px ) {
+    .profile-title-container {
+        left: 100px;
+    }
+    .profile-title-container h1 {
+        font-size: 15px;
+    }
+    .profile-avatar-container { 
+        height: 75px;
+        width: 75px;
+    }
 }
 
 .profile-bot-container {
@@ -347,4 +294,35 @@ footer {
     display: flex;
     width: 100%;
     justify-content: flex-end;
+    height: fit-content;
+    
+}
+
+@media (max-width: 768px ) {
+    .profile-count-container {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+}
+
+@media(max-width: 420px) {
+    .profile-bot-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        gap: 20px;
+    }
+    .profile-count-container {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .profile-count-container span {
+        font-size: 12px;
+    }
+    .profile-btns-container {
+        justify-content: center;
+
+    }
 }

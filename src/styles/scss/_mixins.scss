@@ -1,0 +1,21 @@
+@use "variables" as *;
+
+@mixin pill-btn($font-size: 15px, $padding: 12px 30px, $bg: $primary, $color: $white) {
+    padding: $padding;
+    border: none;
+    border-radius: 25px;
+    background-color: $bg;
+    color: $color;
+    font-weight: bold;
+    font-size: $font-size;
+    text-decoration: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+
+
+    @media (hover: hover) {
+        &:hover { opacity: 60%; }
+    }
+
+    &:active { opacity: 60%; }
+}

@@ -1,0 +1,159 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* --- HEADER --- */
+.header-buttons i {
+    font-size: 44px;
+}
+
+@media (max-width: 760px) {
+    .header-buttons i {
+        font-size: 34px;
+    }
+}
+
+.toggleBtn-container {
+    flex: 1;
+}
+
+.toggle-btn,
+.header-create-button,
+.header-profile-btn {
+    background: transparent;
+    border: none;
+    transition: 0.3s ease;
+    color: $white;
+}
+
+.dropdown-nav {
+    font-size: clamp(15px, 2vw, 22px);
+    width: 400px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+@media (max-width: 780px) {
+    .dropdown-nav {
+        width: 100%;
+    }
+}
+.dropdown-nav a,
+.menu-log-out-btn {
+    z-index: 5;
+    display: flex;
+    gap: clamp(6px, 2vw, 10px);
+    margin: clamp(1rem, 2vw, 2rem);
+    flex-direction: row-reverse;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+    color: $white;
+}
+
+.header-buttons-right {
+    display: flex;
+    flex: 1;
+    gap: 60px;
+}
+
+.header-login-btn,
+.header-register-btn {
+    @include pill-btn($font-size: 15px, $padding: 12px 30px, $bg: $white, $color: $primary);
+}
+
+@media (max-width: 950px) {
+    .header-buttons-right {
+        display: none;
+    }
+}
+
+.menu-log-out-btn {
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.header-logo {
+    transition: 0.3s ease;
+}
+
+.header-logo img {
+    height: clamp(36px, 6vw, 46px);
+    width: 100%;
+}
+
+.header-create-btn {
+    transition: 0.3s ease;
+    color: $white;
+}
+
+/* --- INDEX BUTTONS --- */
+.load-more-btn {
+    margin: 40px;
+}
+
+.publish-button,
+.load-more-btn { 
+    @include pill-btn(clamp(15px, 2.5vw, 18px));
+}
+
+/* --- REGISTER/LOGIN BUTTONS --- */
+.reg-log-btn { 
+    @include pill-btn(clamp(15px, 2.5vw, 18px));
+    width: fit-content;
+    align-self: center;
+}
+
+/* --- SINGLE POST AND PROFILE BUTTONS --- */
+.single-post-edit-btn,
+.single-post-update-btn,
+.follow-btn {
+    @include pill-btn($font-size: 12px, $padding: 10px 18px, $bg: $primary);
+}
+
+.single-post-del-btn,
+.unfollow-btn {
+    @include pill-btn($font-size: 12px, $padding: 10px 18px, $bg: $red);
+}
+
+.single-post-save-btn {
+    align-self: flex-start;
+}
+
+/* --- ALL HOVER EFFECTS WHEN SUPPORTED --- */
+@media (hover: hover) {
+    .toggle-btn:hover,
+    .create-button:hover,
+    .header-profile-btn:hover,
+    nav a:hover,
+    .menu-log-out-btn:hover,
+    .profile-log-out-btn:hover,
+    .close-btn:hover,
+    .header-logo:hover,
+    .reg-log-link:hover,
+    .single-post-avatar-container:hover {
+        opacity: 30%;
+        cursor: pointer;
+    }
+}
+
+
+/* --- ACTIVE/CLICK EFFECT FOR MOBILE --- */
+.toggle-btn:active,
+.create-button:active,
+.header-profile-btn:active,
+nav a:active,
+.header-login-btn:active,
+.header-register-btn:active,
+.menu-log-out-btn:active,
+.profile-log-out-btn:active,
+.close-btn:active,
+.header-logo:active,
+.reg-log-link:active,
+.single-post-avatar-container:active {
+    opacity: 30%;
+    cursor: pointer;
+}
+

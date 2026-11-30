@@ -6,15 +6,16 @@ import { Router } from '../routing/router.js';
 export function displaySinglePost() {
     if (state.isLoggedIn) {
         return `
-            <div id="single-post-title-container" class="single-post-title-container"></div>
-            <div id="single-post-container" class="single-post-container"></div>
-            <div id="title-container" class="title-container">
-                <h2>COMMENTS<H2>
+            <div id="single-post-title-container" class="d-flex justify-content-center my-5 text-break"></div>
+            <div id="single-post-container" class="single-post-container d-flex flex-column flex-md-row position-relative bg-white p-4"></div>
+
+            <div id="title-container" class="d-flex justify-content-center my-5">
+                <h2 class="text-primary">COMMENTS</h2>
             </div>
         `
     } else {
         return `
-            <div id="title-container" class="title-container">
+            <div id="title-container" class="d-flex justify-content-center my-5">
                 <h1>Please log in to view post</h1>
             </div>
         `
@@ -28,19 +29,22 @@ export async function initSinglePost() {
     const response = await getSinglePost(id);
     const post = response.data;
 
-    document.getElementById('single-post-title-container').innerHTML = `<h1 id="single-post-title">${post.title}<h1>`;
+    document.getElementById('single-post-title-container').innerHTML = `<h1 id="single-post-title">${post.title}</h1>`;
     document.getElementById('single-post-container').innerHTML = 
-    `<p id="single-post-body" class="single-post-body">${post.body}</p>
+    `
+    <div id="single-post-left" class="single-post-left flex-grow-1 text-break">
+        <p id="single-post-body" class="single-post-body">${post.body}</p>
+    </div>
     <div id="single-post-author-container" class="single-post-author-container">
         <span id="single-created" class="single-created">Created: ${post.created.slice(0, 10)}</span>
         <a id="single-post-avatar-container" class="single-post-avatar-container" href="#/profile?name=${post.author.name}">
             <img id="single-post-avatar" class="single-post-avatar">
         </a>
-        <span id="single-post-author" class="single-post-author">${post.author.name}</span>
-        <span id="single-updated" class="single-updated"<span>
+        <span id="single-post-author" class="single-post-author justify-content-center">${post.author.name}</span>
+        <div id="single-post-btns-container" class="single-post-btns-container">
+        </div>
     </div>
-    <div id="single-post-btns-container" class="single-post-btns-container">
-    </div>
+
     `;
 
 
@@ -51,21 +55,21 @@ export async function initSinglePost() {
 
     }
     
-    if(avatar.src === 'https://images.unsplash.com/photo-1579547945413-497e1b99dac0?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=80&h=400&w=400') {
+    if (avatar.src === 'https://images.unsplash.com/photo-1579547945413-497e1b99dac0?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=80&h=400&w=400') {
         avatar.src = 'assets/images/default_avatar.png';
         avatar.alt = 'Cackle default avatar';
     }
     
 
     const commentsContainer = document.createElement('div');
-    commentsContainer.classList.add('comments-container');
+    commentsContainer.classList.add('comments-container', 'd-flex', 'flex-column', 'mb-5');
     mainContainer.appendChild(commentsContainer);
 
     if (post.comments && post.comments.length > 0) {
 
         post.comments.forEach(comment => {
             const commentContainer = document.createElement('div');
-            commentContainer.classList.add('comment-container');
+            commentContainer.classList.add('comment-container', 'bg-white');
             commentsContainer.appendChild(commentContainer);
 
             const commentText = document.createElement('p');
@@ -76,7 +80,7 @@ export async function initSinglePost() {
     } else {
         
         const noComments = document.createElement('span');
-        noComments.classList.add('no-comments');
+        noComments.classList.add('no-comments', 'd-flex', 'justify-content-center', 'fw-bold');
         noComments.textContent = 'This post has no comments yet...';
         commentsContainer.appendChild(noComments);
     }
@@ -108,7 +112,7 @@ function renderEdit(post) {
 
         const editPostBody = document.createElement('textarea');
         editPostBody.id = 'edit-single-post-body';
-        editPostBody.classList.add('edit-single-post-body');
+        editPostBody.classList.add('edit-single-post-body', 'form-control');
         editPostBody.value = post.body;
         singlePostBody.replaceWith(editPostBody);
 
